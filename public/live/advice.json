@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-29T13:29:09.843Z",
+ "fetchedAt": "2026-11-30T15:37:19.074Z",
  "countries": [
   {
    "country": "CN",
@@ -2118,6 +2118,66 @@
       {
        "type": "li",
        "text": "25 december - Kerstmis"
+      },
+      {
+       "type": "h",
+       "text": "2027"
+      },
+      {
+       "type": "li",
+       "text": "1 januari - Nieuwjaarsdag"
+      },
+      {
+       "type": "li",
+       "text": "23 februari - Geboortedag van de Keizer"
+      },
+      {
+       "type": "li",
+       "text": "22 maart - Vernal Equinox Day"
+      },
+      {
+       "type": "li",
+       "text": "27 april - Koningsdag"
+      },
+      {
+       "type": "li",
+       "text": "3 mei - Constitution Memorial Day"
+      },
+      {
+       "type": "li",
+       "text": "4 mei - Greenery Day"
+      },
+      {
+       "type": "li",
+       "text": "5 mei - Bevrijdingsdag"
+      },
+      {
+       "type": "li",
+       "text": "17 mei - Tweede Pinksterdag"
+      },
+      {
+       "type": "li",
+       "text": "19 juli - Marine Day"
+      },
+      {
+       "type": "li",
+       "text": "11 augustus - Mountain Day"
+      },
+      {
+       "type": "li",
+       "text": "20 september - Respect for the Aged Day"
+      },
+      {
+       "type": "li",
+       "text": "11 oktober - Sports Day"
+      },
+      {
+       "type": "li",
+       "text": "3 november - Culture Day"
+      },
+      {
+       "type": "li",
+       "text": "23 november - Labor Thanksgiving Day"
       }
      ],
      "serves": [
@@ -2125,7 +2185,7 @@
      ],
      "lat": 35.66171,
      "lon": 139.74471,
-     "lastModified": "2026-09-24T08:11:14.294Z"
+     "lastModified": "2026-11-30T09:04:43.325Z"
     }
    ],
    "hash": "f3057f80f0c8cd32"
@@ -3652,7 +3712,7 @@
   {
    "country": "TH",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/thailand",
-   "lastModified": "2026-11-09T14:58:19.028Z",
+   "lastModified": "2026-11-30T11:12:03.592Z",
    "modification": "Reist u naar Thailand? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "red",
@@ -4241,47 +4301,39 @@
         },
         {
          "type": "p",
-         "text": "Of u een visum nodig heeft, hangt af van uw reisdoel en hoelang u in Thailand blijft."
+         "text": "Reist u naar Thailand met een Nederlands paspoort? Of u een visum nodig heeft, hangt af van uw reisdoel en hoelang u in Thailand blijft."
+        },
+        {
+         "type": "li",
+         "text": "Blijft u 30 dagen of korter in Thailand? En is het doel van uw reis toerisme? Dan heeft u geen visum nodig. U krijgt bij aankomst een stempel in uw paspoort, met daarop de uiterste datum van uw vertrek. U moet kunnen aantonen dat u Thailand binnen de toegestane visumvrije periode weer verlaat. Bijvoorbeeld met een retourticket of een doorreisticket."
+        },
+        {
+         "type": "li",
+         "text": "Blijft u langer dan 30 dagen in Thailand? Of reist u naar Thailand met een ander reisdoel dan toerisme? Dan heeft u wel een visum nodig. Neem voor uw reis naar Thailand contact op met de ambassade van Thailand in Den Haag voor informatie over visa (informatie in het Engels)."
         },
         {
          "type": "p",
-         "text": "Alleen toeristen reizen visumvrij naar Thailand. Andere reizigers moeten een visum aanvragen."
+         "text": "Wilt u uw verblijfsduur in Thailand verlengen wanneer u in het land bent? Dat kan soms elektronisch via de website van de Thaise Immigratiedienst (informatie in het Engels). In andere gevallen dient u direct contact op te nemen met de Thaise Immigratiedienst."
         },
         {
          "type": "p",
-         "text": "Reist u als toerist zonder visum naar Thailand?"
+         "text": "Voor vragen kunt u contact opnemen met de ambassade van Thailand in Den Haag (informatie in het Engels)."
+        },
+        {
+         "type": "h",
+         "text": "Overstay en visa-runs"
         },
         {
          "type": "li",
-         "text": "Met een Nederlands paspoort kunt u maximaal 30 dagen zonder visum in Thailand verblijven."
-        },
-        {
-         "type": "li",
-         "text": "U krijgt bij aankomst een stempel in uw paspoort, met daarop de uiterste datum van uw vertrek."
-        },
-        {
-         "type": "li",
-         "text": "U moet kunnen aantonen dat u Thailand binnen de toegestane visumvrije periode weer verlaat. Bijvoorbeeld met een retourticket of een doorreisticket."
+         "text": "Bent u in Thailand en is uw visum (bijna) verlopen? Neem zo snel mogelijk contact op met de Thaise immigratiedienst (informatie in het Engels). U kunt een boete of gevangenisstraf krijgen als u geen geldig visum heeft (overstay). Een visum verlengen kan alleen als uw visum nog geldig is."
         },
         {
          "type": "li",
          "text": "Reist u meerdere keren kort na elkaar zonder visum naar Thailand? En doet u dit zonder geldige reden? Dan kan de Thaise Immigratiedienst u de toegang tot Thailand weigeren. Houd rekening met strenge controles bij alle grensovergangen."
         },
         {
-         "type": "p",
-         "text": "Maakt u geen toeristische reis naar Thailand maar bijvoorbeeld een zakenreis? Of wilt u langer dan de visumvrije periode in Thailand blijven? Dan moet u een visum aanvragen:"
-        },
-        {
          "type": "li",
-         "text": "Neem voor uw reis naar Thailand contact op met de ambassade van Thailand in Den Haag voor informatie over visa (informatie in het Engels)."
-        },
-        {
-         "type": "li",
-         "text": "Wilt u uw verblijfsduur in Thailand verlengen wanneer u in het land bent? Dat kan soms elektronisch via de website van de Thaise Immigratiedienst (informatie in het Engels). In andere gevallen dient u direct contact op te nemen met de Thaise Immigratiedienst. Let op: er wordt streng gecontroleerd op zogenoemde ‘visa-runs’. Dit betekent dat u kort de grens overgaat en daarna direct terugkeert naar Thailand. Een visa-run is maximaal twee keer per jaar toegestaan."
-        },
-        {
-         "type": "p",
-         "text": "Voor vragen kunt u contact opnemen met de ambassade van Thailand in Den Haag (informatie in het Engels)."
+         "text": "Er wordt streng gecontroleerd op zogenoemde ‘visa-runs’. Dit betekent dat u kort de grens overgaat en daarna direct terugkeert naar Thailand. Een visa-run is maximaal twee keer per jaar toegestaan."
         },
         {
          "type": "h",
@@ -4660,7 +4712,7 @@
      "lastModified": "2026-11-24T08:32:38.461Z"
     }
    ],
-   "hash": "481690514a090387"
+   "hash": "656afa669abee209"
   },
   {
    "country": "VN",
