@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-01T22:45:22.087Z",
+ "fetchedAt": "2026-12-03T03:55:12.971Z",
  "countries": [
   {
    "country": "CN",
@@ -1766,175 +1766,6 @@
    ],
    "representations": [
     {
-     "id": "consulaat-generaal-osaka",
-     "title": "Nederlands consulaat-generaal in Osaka, Japan",
-     "url": "https://www.nederlandwereldwijd.nl/contact/ambassades-consulaten-generaal/japan/consulaat-generaal-osaka",
-     "embassy": false,
-     "address": [
-      "Kitahama 1-Chome Heiwa building 8B",
-      "1-1-14 Kitahama, Chuo-ku",
-      "Osaka 541-0041",
-      "Japan"
-     ],
-     "phones": [
-      "+816 64 84 60 00",
-      "+31 247 247 247"
-     ],
-     "contact": [
-      {
-       "title": "Telefoonnummer",
-       "blocks": [
-        {
-         "type": "p",
-         "text": "Stel uw vraag via telefoonnummer +816 64 84 60 00 ."
-        },
-        {
-         "type": "p",
-         "text": "Let op: belt u vanuit Nederland? Bel dan met +31 247 247 247 ."
-        }
-       ]
-      },
-      {
-       "title": "WhatsApp",
-       "blocks": [
-        {
-         "type": "p",
-         "text": "Stuur direct een WhatsApp-bericht ."
-        },
-        {
-         "type": "p",
-         "text": "Of voeg ons mobiele nummer +31 857 737 400 toe aan de contactlijst van uw smartphone en stuur ons dan uw bericht."
-        },
-        {
-         "type": "h",
-         "text": "Aandachtspunten"
-        },
-        {
-         "type": "li",
-         "text": "U kunt het nummer alleen gebruiken voor WhatsApp. U kunt dus niet naar dit nummer bellen of sms’en."
-        },
-        {
-         "type": "li",
-         "text": "Alleen als u persoonlijk een bericht stuurt, krijgt u een reactie van ons. Stuurt u of iemand anders een bericht vanuit een WhatsApp-groep? Dan krijgt u geen reactie."
-        },
-        {
-         "type": "li",
-         "text": "Deel geen privacygevoelige gegevens met ons via WhatsApp. Zoals een burgerservicenummer of een kopie van een paspoort."
-        }
-       ]
-      },
-      {
-       "title": "Contactformulier",
-       "blocks": [
-        {
-         "type": "p",
-         "text": "Ga naar ons contactformulier"
-        },
-        {
-         "type": "p",
-         "text": "Houd er rekening mee dat het even kan duren voordat u een reactie krijgt. Wilt u sneller antwoord? Kies dan voor een van de andere contactmogelijkheden."
-        }
-       ]
-      }
-     ],
-     "openingTimes": [
-      {
-       "type": "h",
-       "text": "Afspraak maken"
-      },
-      {
-       "type": "p",
-       "text": "Wilt u in Japan iets regelen bij de Nederlandse overheid? Bekijk hoe u een afspraak maakt ."
-      },
-      {
-       "type": "h",
-       "text": "Openingstijden"
-      },
-      {
-       "type": "p",
-       "text": "Het consulaat-generaal in Osaka heeft geen consulaire afdeling. Neem contact op met de Nederlandse ambassade in Tokio ."
-      },
-      {
-       "type": "h",
-       "text": "Sluitingsdagen"
-      },
-      {
-       "type": "p",
-       "text": "Het consulaat-generaal in Osaka is op de volgende dagen gesloten:"
-      },
-      {
-       "type": "h",
-       "text": "2026"
-      },
-      {
-       "type": "li",
-       "text": "1 januari - Nieuwjaarsdag"
-      },
-      {
-       "type": "li",
-       "text": "23 februari - Geboortedag van de Keizer"
-      },
-      {
-       "type": "li",
-       "text": "20 maart - Vernal Equinox Day"
-      },
-      {
-       "type": "li",
-       "text": "3 april - Goede Vrijdag"
-      },
-      {
-       "type": "li",
-       "text": "6 april - Tweede Paasdag"
-      },
-      {
-       "type": "li",
-       "text": "27 april - Koningsdag"
-      },
-      {
-       "type": "li",
-       "text": "5 mei - Bevrijdingsdag / Children's Day"
-      },
-      {
-       "type": "li",
-       "text": "14 mei - Hemelvaartsdag"
-      },
-      {
-       "type": "li",
-       "text": "25 mei - Tweede Pinksterdag"
-      },
-      {
-       "type": "li",
-       "text": "20 juli - Marine Day"
-      },
-      {
-       "type": "li",
-       "text": "11 augustus - Mountain Day"
-      },
-      {
-       "type": "li",
-       "text": "11 september - Consulaat-generaal gesloten"
-      },
-      {
-       "type": "li",
-       "text": "23 september - Autumnal Equinox Day"
-      },
-      {
-       "type": "li",
-       "text": "23 november - Labour Thanksgiving Day"
-      },
-      {
-       "type": "li",
-       "text": "25 december - Kerstmis"
-      }
-     ],
-     "serves": [
-      "japan"
-     ],
-     "lat": 34.691342,
-     "lon": 135.508598,
-     "lastModified": "2026-09-24T08:08:59.766Z"
-    },
-    {
      "id": "ambassade-tokio",
      "title": "Nederlandse ambassade in Tokio, Japan",
      "url": "https://www.nederlandwereldwijd.nl/contact/ambassades-consulaten-generaal/japan/ambassade-tokio",
@@ -2186,6 +2017,235 @@
      "lat": 35.66171,
      "lon": 139.74471,
      "lastModified": "2026-11-30T09:04:43.325Z"
+    },
+    {
+     "id": "consulaat-generaal-osaka",
+     "title": "Nederlands consulaat-generaal in Osaka, Japan",
+     "url": "https://www.nederlandwereldwijd.nl/contact/ambassades-consulaten-generaal/japan/consulaat-generaal-osaka",
+     "embassy": false,
+     "address": [
+      "Kitahama 1-Chome Heiwa building 8B",
+      "1-1-14 Kitahama, Chuo-ku",
+      "Osaka 541-0041",
+      "Japan"
+     ],
+     "phones": [
+      "+816 64 84 60 00",
+      "+31 247 247 247"
+     ],
+     "contact": [
+      {
+       "title": "Telefoonnummer",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Stel uw vraag via telefoonnummer +816 64 84 60 00 ."
+        },
+        {
+         "type": "p",
+         "text": "Let op: belt u vanuit Nederland? Bel dan met +31 247 247 247 ."
+        }
+       ]
+      },
+      {
+       "title": "WhatsApp",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Stuur direct een WhatsApp-bericht ."
+        },
+        {
+         "type": "p",
+         "text": "Of voeg ons mobiele nummer +31 857 737 400 toe aan de contactlijst van uw smartphone en stuur ons dan uw bericht."
+        },
+        {
+         "type": "h",
+         "text": "Aandachtspunten"
+        },
+        {
+         "type": "li",
+         "text": "U kunt het nummer alleen gebruiken voor WhatsApp. U kunt dus niet naar dit nummer bellen of sms’en."
+        },
+        {
+         "type": "li",
+         "text": "Alleen als u persoonlijk een bericht stuurt, krijgt u een reactie van ons. Stuurt u of iemand anders een bericht vanuit een WhatsApp-groep? Dan krijgt u geen reactie."
+        },
+        {
+         "type": "li",
+         "text": "Deel geen privacygevoelige gegevens met ons via WhatsApp. Zoals een burgerservicenummer of een kopie van een paspoort."
+        }
+       ]
+      },
+      {
+       "title": "Contactformulier",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Ga naar ons contactformulier"
+        },
+        {
+         "type": "p",
+         "text": "Houd er rekening mee dat het even kan duren voordat u een reactie krijgt. Wilt u sneller antwoord? Kies dan voor een van de andere contactmogelijkheden."
+        }
+       ]
+      }
+     ],
+     "openingTimes": [
+      {
+       "type": "h",
+       "text": "Afspraak maken"
+      },
+      {
+       "type": "p",
+       "text": "Wilt u in Japan iets regelen bij de Nederlandse overheid? Bekijk hoe u een afspraak maakt ."
+      },
+      {
+       "type": "h",
+       "text": "Openingstijden"
+      },
+      {
+       "type": "p",
+       "text": "Het consulaat-generaal in Osaka heeft geen consulaire afdeling. Neem contact op met de Nederlandse ambassade in Tokio ."
+      },
+      {
+       "type": "h",
+       "text": "Sluitingsdagen"
+      },
+      {
+       "type": "p",
+       "text": "Het consulaat-generaal in Osaka is op de volgende dagen gesloten:"
+      },
+      {
+       "type": "h",
+       "text": "2026"
+      },
+      {
+       "type": "li",
+       "text": "1 januari - Nieuwjaarsdag"
+      },
+      {
+       "type": "li",
+       "text": "23 februari - Geboortedag van de Keizer"
+      },
+      {
+       "type": "li",
+       "text": "20 maart - Vernal Equinox Day"
+      },
+      {
+       "type": "li",
+       "text": "3 april - Goede Vrijdag"
+      },
+      {
+       "type": "li",
+       "text": "6 april - Tweede Paasdag"
+      },
+      {
+       "type": "li",
+       "text": "27 april - Koningsdag"
+      },
+      {
+       "type": "li",
+       "text": "5 mei - Bevrijdingsdag / Children's Day"
+      },
+      {
+       "type": "li",
+       "text": "14 mei - Hemelvaartsdag"
+      },
+      {
+       "type": "li",
+       "text": "25 mei - Tweede Pinksterdag"
+      },
+      {
+       "type": "li",
+       "text": "20 juli - Marine Day"
+      },
+      {
+       "type": "li",
+       "text": "11 augustus - Mountain Day"
+      },
+      {
+       "type": "li",
+       "text": "11 september - Consulaat-generaal gesloten"
+      },
+      {
+       "type": "li",
+       "text": "23 september - Autumnal Equinox Day"
+      },
+      {
+       "type": "li",
+       "text": "23 november - Labour Thanksgiving Day"
+      },
+      {
+       "type": "li",
+       "text": "25 december - Kerstmis"
+      },
+      {
+       "type": "h",
+       "text": "2027"
+      },
+      {
+       "type": "li",
+       "text": "1 januari - Nieuwjaarsdag"
+      },
+      {
+       "type": "li",
+       "text": "23 februari - Geboortedag van de Keizer"
+      },
+      {
+       "type": "li",
+       "text": "22 maart - Vernal Equinox Day"
+      },
+      {
+       "type": "li",
+       "text": "27 april - Koningsdag"
+      },
+      {
+       "type": "li",
+       "text": "3 mei - Constitution Memorial Day"
+      },
+      {
+       "type": "li",
+       "text": "4 mei - Greenery Day"
+      },
+      {
+       "type": "li",
+       "text": "5 mei - Bevrijdingsdag"
+      },
+      {
+       "type": "li",
+       "text": "17 mei - Tweede Pinksterdag"
+      },
+      {
+       "type": "li",
+       "text": "19 juli - Marine Day"
+      },
+      {
+       "type": "li",
+       "text": "11 augustus - Mountain Day"
+      },
+      {
+       "type": "li",
+       "text": "20 september - Respect for the Aged Day"
+      },
+      {
+       "type": "li",
+       "text": "11 oktober - Sports Day"
+      },
+      {
+       "type": "li",
+       "text": "3 november - Culture Day"
+      },
+      {
+       "type": "li",
+       "text": "23 november - Labor Thanksgiving Day"
+      }
+     ],
+     "serves": [
+      "japan"
+     ],
+     "lat": 34.691342,
+     "lon": 135.508598,
+     "lastModified": "2026-12-02T10:19:03.263Z"
     }
    ],
    "hash": "f3057f80f0c8cd32"
