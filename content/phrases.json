@@ -483,6 +483,8 @@
         "https://en.wiktionary.org/wiki/wheat",
         "https://en.wiktionary.org/wiki/barley",
         "https://en.wiktionary.org/wiki/rye",
+        "https://en.wiktionary.org/wiki/ライ麦",
+        "https://en.wiktionary.org/wiki/ไรย์",
         "https://en.wiktionary.org/wiki/soy_sauce",
         "https://en.wiktionary.org/wiki/oyster_sauce",
         "https://en.wiktionary.org/wiki/蚝油",
@@ -491,7 +493,7 @@
         "https://en.wiktionary.org/wiki/gluten",
         "https://en.wiktionary.org/wiki/ສາລີ"
       ],
-      "verifiedAt": "2026-10-13",
+      "verifiedAt": "2026-12-03",
       "t": {
         "zh": "麸质（小麦、大麦、黑麦，以及用它们做的一切，如面粉、面包、面条、酱油、蚝油和啤酒）",
         "ja": "グルテン（小麦・大麦・ライ麦と、それらを使ったすべての食品：小麦粉、パン、麺類、醤油、オイスターソース、ビールなど）",
