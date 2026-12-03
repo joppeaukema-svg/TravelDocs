@@ -91,6 +91,8 @@ test('phrases: show-this cards in the local script', async ({ page }) => {
   await expect(card).toContainText('ຂ້ອຍແພ້ກລູເຕນ');
   await expect(card).toContainText('ເຂົ້າສາລີ');
   await expect(card).toContainText('I am allergic to gluten (wheat, barley, rye and everything made with them');
+  await expect(card).toContainText('ນ້ຳມັນຫອຍ');
+  await expect(card).toContainText('soy sauce, oyster sauce and beer');
   await card.getByRole('button', { name: 'Close' }).click();
 
   // What you ask next: rice flour, and thank you.

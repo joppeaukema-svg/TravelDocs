@@ -44,6 +44,13 @@ describe('content files', () => {
       for (const a of book.allergens) expect(a.t[lang], `${a.id} ${lang}`).toBeTruthy();
     }
     expect(book.cards.find((c) => c.id === 'allergic')!.t.ja).toContain('{item}');
+    // Oyster sauce often has wheat in it: the gluten card names it in every language.
+    const gluten = book.allergens.find((a) => a.id === 'gluten')!;
+    const oyster: Record<PhraseLang, string> = { zh: '蚝油', ja: 'オイスターソース', vi: 'dầu hào', th: 'น้ำมันหอย', lo: 'ນ້ຳມັນຫອຍ', fil: 'oyster sauce' };
+    for (const lang of PhraseLang.options) expect(gluten.t[lang], lang).toContain(oyster[lang]);
+    expect(gluten.en).toContain('oyster sauce');
+    // Lao ສາລີ alone can be corn: the card says wheat flour (ແປ້ງເຂົ້າສາລີ), not ແປ້ງສາລີ.
+    expect(gluten.t.lo).toContain('ແປ້ງເຂົ້າສາລີ');
     // The rice flour question names the flour; that word was looked up for every language.
     const rice = book.phrases.find((p) => p.id === 'rice-flour')!;
     expect(rice.sources.length).toBeGreaterThan(0);
