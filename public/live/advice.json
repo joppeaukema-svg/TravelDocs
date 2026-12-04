@@ -1,10 +1,10 @@
 {
- "fetchedAt": "2026-12-03T03:55:12.971Z",
+ "fetchedAt": "2026-12-04T05:18:17.043Z",
  "countries": [
   {
    "country": "CN",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/china",
-   "lastModified": "2026-08-28T14:26:49.613Z",
+   "lastModified": "2026-12-03T13:07:44.989Z",
    "modification": "Reist u naar China? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "yellow"
@@ -16,7 +16,7 @@
     },
     {
      "type": "li",
-     "text": "In de regio Tibet vlakbij de grens met Nepal heeft op 26 augustus 2026 een plotselinge overstroming grote schade veroorzaakt. Er kunnen nieuwe vloedgolven ontstaan. Lees meer onder Actueel."
+     "text": "In de regio Tibet vlakbij de grens met Nepal heeft in augustus 2026 een plotselinge overstroming grote schade veroorzaakt. Lees meer onder Natuurgeweld."
     },
     {
      "type": "li",
@@ -31,71 +31,6 @@
     {
      "title": "Welke veiligheidsrisico's zijn er in China?",
      "parts": [
-      {
-       "title": "Actueel",
-       "blocks": [
-        {
-         "type": "h",
-         "text": "Overstroming"
-        },
-        {
-         "type": "p",
-         "text": "In de regio Tibet vlakbij de grens met Nepal heeft op 26 augustus een plotselinge overstroming grote schade veroorzaakt. Hierbij zijn doden gevallen. Ook worden in het gebied veel mensen vermist."
-        },
-        {
-         "type": "p",
-         "text": "Door nieuwe meren stroomopwaarts kunnen grote vloedgolven ontstaan. Houd rekening met een nieuwe vloedgolf. Vaak is er geen of weinig tijd om te waarschuwen."
-        },
-        {
-         "type": "p",
-         "text": "Bent u in het getroffen gebied?"
-        },
-        {
-         "type": "li",
-         "text": "Verlaat het gebied als dat op een veilige manier kan."
-        },
-        {
-         "type": "li",
-         "text": "Wegen en bruggen zijn beschadigd of mogelijk onbegaanbaar."
-        },
-        {
-         "type": "li",
-         "text": "Houd er rekening dat infrastructuren voor communicatie verwoest kunnen zijn en mensen mogelijk niet bereikbaar zijn."
-        },
-        {
-         "type": "li",
-         "text": "Volg de aanwijzingen van de lokale autoriteiten, bijvoorbeeld de brandweer of politie."
-        },
-        {
-         "type": "li",
-         "text": "Houd de (lokale) media in de gaten."
-        },
-        {
-         "type": "li",
-         "text": "Blijf uit de buurt van rivieren, oevers, bruggen en laaggelegen gebieden. Volg de aanwijzingen van de lokale autoriteiten en hulpdiensten."
-        },
-        {
-         "type": "li",
-         "text": "Ga niet zelfstandig op pad als u niet zeker weet of wegen en routes veilig en toegankelijk zijn."
-        },
-        {
-         "type": "li",
-         "text": "Neem waar mogelijk contact op met uw reisorganisatie, gids of accommodatie."
-        },
-        {
-         "type": "li",
-         "text": "Laat familie weten waar u bent. Ook als u buiten het getroffen gebied bent."
-        },
-        {
-         "type": "li",
-         "text": "Bent u in nood? Bel uw reisorganisatie of -verzekeraar. Of bekijk wat u kunt doen in een noodsituatie ."
-        },
-        {
-         "type": "li",
-         "text": "Lees wat u kunt doen bij een overstroming ."
-        }
-       ]
-      },
       {
        "title": "Criminaliteit",
        "blocks": [
@@ -182,7 +117,7 @@
         },
         {
          "type": "p",
-         "text": "Voor het invoeren, bezitten en gebruiken van drones en drone-onderdelen zijn er in China strenge regels. Neem voor vertrek contact op met de Chinese Burgerluchtvaartautoriteit (informatie in het Engels) voor de laatste regels over registratie en gebruik."
+         "text": "Voor het invoeren, bezitten en gebruiken van drones en drone-onderdelen gelden in China en specifiek voor Peking strenge regels. Neem voor vertrek contact op met de Chinese Burgerluchtvaartautoriteit (informatie in het Engels) voor de laatste regels over registratie en gebruik."
         },
         {
          "type": "h",
@@ -215,22 +150,6 @@
        "blocks": [
         {
          "type": "h",
-         "text": "Aardbevingen"
-        },
-        {
-         "type": "p",
-         "text": "In China is er een risico op aardbevingen, vooral in het westen van het land. Lees meer over aardbevingen op de website van het USGS Earthquake Hazards Program (informatie in het Engels)."
-        },
-        {
-         "type": "h",
-         "text": "Orkanen"
-        },
-        {
-         "type": "p",
-         "text": "Vooral tussen mei en november komen in de Chinese kustprovincies orkanen en tropische stormen voor. Deze stormen leiden vaak tot zware regenval, stormvloeden, overstromingen en aardverschuivingen. Volg het lokale nieuws over de weersomstandigheden in China op de website van de China Meteorological Administration (informatie in het Engels)."
-        },
-        {
-         "type": "h",
          "text": "Overstromingen"
         },
         {
@@ -239,19 +158,31 @@
         },
         {
          "type": "p",
-         "text": "Is er natuurgeweld op het moment dat u in China bent?"
+         "text": "In de regio Tibet vlakbij de grens met Nepal heeft in augustus 2026 een plotselinge overstroming grote schade veroorzaakt. De hoofdwegen naar het district Gyirong zijn afgesloten. Houd er rekening mee dat infrastructuur en communicatievoorzieningen verwoest kunnen zijn en mensen mogelijk niet bereikbaar zijn."
         },
         {
-         "type": "li",
-         "text": "Volg altijd de aanwijzingen van de lokale autoriteiten, bijvoorbeeld de brandweer of politie."
+         "type": "p",
+         "text": "Lees wat u verder kunt doen bij een overstroming in het buitenland"
         },
         {
-         "type": "li",
-         "text": "Houd de (lokale) media in de gaten. De situatie kan snel veranderen."
+         "type": "h",
+         "text": "Aardbevingen"
         },
         {
-         "type": "li",
-         "text": "Neem contact op met de lokale autoriteiten, uw hotel of reisorganisatie als u een vraag heeft over de actuele situatie."
+         "type": "p",
+         "text": "In China is er een risico op aardbevingen, vooral in het westen van het land. Lees meer over aardbevingen op de website van het USGS Earthquake Hazards Program (informatie in het Engels)."
+        },
+        {
+         "type": "p",
+         "text": "Lees wat u verder kunt doen bij een aardbeving in het buitenland"
+        },
+        {
+         "type": "h",
+         "text": "Orkanen"
+        },
+        {
+         "type": "p",
+         "text": "Vooral tussen mei en november komen in de Chinese kustprovincies orkanen en tropische stormen voor. Deze stormen leiden vaak tot zware regenval, stormvloeden, overstromingen en aardverschuivingen. Volg het lokale nieuws over de weersomstandigheden in China op de website van de China Meteorological Administration (informatie in het Engels)."
         }
        ]
       },
@@ -409,11 +340,11 @@
         },
         {
          "type": "li",
-         "text": "Blijft u 30 dagen of korter in China? En reist u voor een toeristische reis, zakelijk bezoek, familie- of vriendenbezoek of doorreis (transit)? Dan heeft u geen visum nodig. Als voorwaarde geldt wel dat u een retour- of doorreisticket heeft."
+         "text": "Blijft u 30 dagen of korter in China? Is het doel van uw reis, zakelijk bezoek, toerisme, familie- of vriendenbezoek of doorreis (transit)? Dan heeft u geen visum nodig. De visumvrije periode geldt tot en met 31 december 2028. Als voorwaarde geldt wel dat u een retour- of doorreisticket heeft."
         },
         {
          "type": "li",
-         "text": "Blijft u langer dan 30 dagen in China? Of reist u naar China met een ander reisdoel? Dan heeft u een visum nodig."
+         "text": "Blijft u langer dan 30 dagen in China? Of reist u naar China met een ander reisdoel dan toerisme? Dan heeft u wel een visum nodig."
         },
         {
          "type": "p",
@@ -477,19 +408,19 @@
         },
         {
          "type": "p",
-         "text": "Na aankomst in China moet u zich binnen 24 uur registreren. Verblijft u in een hotel? Dan regelt het hotel de registratie voor u. Verblijft u niet in een hotel? Dan moet u zichzelf registreren bij een lokaal politiekantoor, het Public Security Bureau of online via de website van de gemeente waar u verblijft. Bent u in 1 van de grote steden? Gebruik dan de volgende websites van de Chinese gemeentes:"
+         "text": "Na aankomst in China moet u zich binnen 24 uur registreren. Verblijft u in een hotel? In dat geval regelt het hotel de registratie voor u. Verblijft u niet in een hotel? Dan moet u zichzelf registreren bij een lokaal politiekantoor, het Public Security Bureau of online via de website van de gemeente waar u verblijft. Bent u in 1 van de grote steden? Gebruik dan de volgende websites van de Chinese gemeentes (informatie in het Engels):"
         },
         {
          "type": "li",
-         "text": "Registreer u in Peking (informatie in het Engels)."
+         "text": "Registreer u in Peking"
         },
         {
          "type": "li",
-         "text": "Registreer u in Shanghai (informatie in het Engels)."
+         "text": "Registreer u in Shanghai"
         },
         {
          "type": "li",
-         "text": "Registreer u in Guangzhou (informatie in het Engels)."
+         "text": "Registreer u in Guangzhou"
         },
         {
          "type": "h",
@@ -1368,7 +1299,7 @@
      "lastModified": "2026-11-11T12:57:12.571Z"
     }
    ],
-   "hash": "0cd4782187a0b1ad"
+   "hash": "8914dc4f167eea26"
   },
   {
    "country": "JP",
