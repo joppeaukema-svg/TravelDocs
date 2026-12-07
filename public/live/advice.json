@@ -1,10 +1,10 @@
 {
- "fetchedAt": "2026-12-06T13:37:11.145Z",
+ "fetchedAt": "2026-12-07T15:33:18.985Z",
  "countries": [
   {
    "country": "CN",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/china",
-   "lastModified": "2026-12-03T13:07:44.989Z",
+   "lastModified": "2026-12-07T13:05:51.867Z",
    "modification": "Reist u naar China? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "yellow"
@@ -162,7 +162,7 @@
         },
         {
          "type": "p",
-         "text": "Lees wat u verder kunt doen bij een overstroming in het buitenland"
+         "text": "Lees wat u kunt doen bij een overstroming in het buitenland"
         },
         {
          "type": "h",
@@ -536,154 +536,6 @@
     }
    ],
    "representations": [
-    {
-     "id": "consulaat-generaal-guangzhou",
-     "title": "Nederlands consulaat-generaal in Guangzhou, China",
-     "url": "https://www.nederlandwereldwijd.nl/contact/ambassades-consulaten-generaal/china/consulaat-generaal-guangzhou",
-     "embassy": false,
-     "address": [
-      "Teem Tower floor 34",
-      "Tianhe Road no. 208",
-      "510620 Guangzhou",
-      "China",
-      "",
-      "粤海天河城大厦34楼",
-      "天河路208号",
-      "广州市, 510620"
-     ],
-     "phones": [
-      "+86 20 38 13 22 00",
-      "+31 247 247 247"
-     ],
-     "contact": [
-      {
-       "title": "Telefoonnummer",
-       "blocks": [
-        {
-         "type": "p",
-         "text": "Stel uw vraag via telefoonnummer +86 20 38 13 22 00 ."
-        },
-        {
-         "type": "p",
-         "text": "Let op: belt u vanuit Nederland? Bel dan met +31 247 247 247 ."
-        }
-       ]
-      },
-      {
-       "title": "Contactformulier",
-       "blocks": [
-        {
-         "type": "p",
-         "text": "Ga naar ons contactformulier"
-        },
-        {
-         "type": "p",
-         "text": "Houd er rekening mee dat het even kan duren voordat u een reactie krijgt. Wilt u sneller antwoord? Kies dan voor een van de andere contactmogelijkheden."
-        }
-       ]
-      }
-     ],
-     "openingTimes": [
-      {
-       "type": "h",
-       "text": "Afspraak maken"
-      },
-      {
-       "type": "p",
-       "text": "Wilt u in China iets regelen bij de Nederlandse overheid? Bekijk hoe u een afspraak maakt ."
-      },
-      {
-       "type": "h",
-       "text": "Openingstijden"
-      },
-      {
-       "type": "li",
-       "text": "Maandag: 9.00 - 12.00 uur"
-      },
-      {
-       "type": "li",
-       "text": "Dinsdag: 9.00 - 12.00 uur"
-      },
-      {
-       "type": "li",
-       "text": "Woensdag: 9.00 - 12.00 uur"
-      },
-      {
-       "type": "li",
-       "text": "Donderdag: 9.00 - 12.00 uur"
-      },
-      {
-       "type": "li",
-       "text": "Vrijdag: 9.00 - 12.00 uur"
-      },
-      {
-       "type": "li",
-       "text": "Zaterdag: gesloten"
-      },
-      {
-       "type": "li",
-       "text": "Zondag: gesloten"
-      },
-      {
-       "type": "h",
-       "text": "Sluitingsdagen"
-      },
-      {
-       "type": "p",
-       "text": "Het consulaat-generaal in Guangzhou is op de volgende dagen gesloten:"
-      },
-      {
-       "type": "h",
-       "text": "2026"
-      },
-      {
-       "type": "li",
-       "text": "1 januari - Nieuwjaarsdag"
-      },
-      {
-       "type": "li",
-       "text": "16 - 19 februari - Chinees Nieuwjaar"
-      },
-      {
-       "type": "li",
-       "text": "6 april - Tweede Paasdag"
-      },
-      {
-       "type": "li",
-       "text": "27 april - Koningsdag"
-      },
-      {
-       "type": "li",
-       "text": "1 mei - Dag van de Arbeid"
-      },
-      {
-       "type": "li",
-       "text": "5 mei - Bevrijdingsdag"
-      },
-      {
-       "type": "li",
-       "text": "25 mei - Tweede Pinksterdag"
-      },
-      {
-       "type": "li",
-       "text": "25 september - Midherfstfestival"
-      },
-      {
-       "type": "li",
-       "text": "1 en 2 oktober - Nationale Feestdagen"
-      },
-      {
-       "type": "li",
-       "text": "25 december - Kerstmis"
-      }
-     ],
-     "serves": [
-      "china"
-     ],
-     "lat": 23.1353,
-     "lon": 113.31777,
-     "lastModified": "2026-09-23T06:47:13.366Z"
-    },
     {
      "id": "ambassade-peking",
      "title": "Nederlandse ambassade in Peking, China",
@@ -1297,9 +1149,205 @@
      "lat": 22.281049,
      "lon": 114.17486,
      "lastModified": "2026-11-11T12:57:12.571Z"
+    },
+    {
+     "id": "consulaat-generaal-guangzhou",
+     "title": "Nederlands consulaat-generaal in Guangzhou, China",
+     "url": "https://www.nederlandwereldwijd.nl/contact/ambassades-consulaten-generaal/china/consulaat-generaal-guangzhou",
+     "embassy": false,
+     "address": [
+      "Teem Tower floor 34",
+      "Tianhe Road no. 208",
+      "510620 Guangzhou",
+      "China",
+      "",
+      "粤海天河城大厦34楼",
+      "天河路208号",
+      "广州市, 510620"
+     ],
+     "phones": [
+      "+86 20 38 13 22 00",
+      "+31 247 247 247"
+     ],
+     "contact": [
+      {
+       "title": "Telefoonnummer",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Stel uw vraag via telefoonnummer +86 20 38 13 22 00 ."
+        },
+        {
+         "type": "p",
+         "text": "Let op: belt u vanuit Nederland? Bel dan met +31 247 247 247 ."
+        }
+       ]
+      },
+      {
+       "title": "Contactformulier",
+       "blocks": [
+        {
+         "type": "p",
+         "text": "Ga naar ons contactformulier"
+        },
+        {
+         "type": "p",
+         "text": "Houd er rekening mee dat het even kan duren voordat u een reactie krijgt. Wilt u sneller antwoord? Kies dan voor een van de andere contactmogelijkheden."
+        }
+       ]
+      }
+     ],
+     "openingTimes": [
+      {
+       "type": "h",
+       "text": "Afspraak maken"
+      },
+      {
+       "type": "p",
+       "text": "Wilt u in China iets regelen bij de Nederlandse overheid? Bekijk hoe u een afspraak maakt ."
+      },
+      {
+       "type": "h",
+       "text": "Openingstijden"
+      },
+      {
+       "type": "li",
+       "text": "Maandag: 9.00 - 12.00 uur"
+      },
+      {
+       "type": "li",
+       "text": "Dinsdag: 9.00 - 12.00 uur"
+      },
+      {
+       "type": "li",
+       "text": "Woensdag: 9.00 - 12.00 uur"
+      },
+      {
+       "type": "li",
+       "text": "Donderdag: 9.00 - 12.00 uur"
+      },
+      {
+       "type": "li",
+       "text": "Vrijdag: 9.00 - 12.00 uur"
+      },
+      {
+       "type": "li",
+       "text": "Zaterdag: gesloten"
+      },
+      {
+       "type": "li",
+       "text": "Zondag: gesloten"
+      },
+      {
+       "type": "h",
+       "text": "Sluitingsdagen"
+      },
+      {
+       "type": "p",
+       "text": "Het consulaat-generaal in Guangzhou is op de volgende dagen gesloten:"
+      },
+      {
+       "type": "h",
+       "text": "2026"
+      },
+      {
+       "type": "li",
+       "text": "1 januari - Nieuwjaarsdag"
+      },
+      {
+       "type": "li",
+       "text": "16 - 19 februari - Chinees Nieuwjaar"
+      },
+      {
+       "type": "li",
+       "text": "6 april - Tweede Paasdag"
+      },
+      {
+       "type": "li",
+       "text": "27 april - Koningsdag"
+      },
+      {
+       "type": "li",
+       "text": "1 mei - Dag van de Arbeid"
+      },
+      {
+       "type": "li",
+       "text": "5 mei - Bevrijdingsdag"
+      },
+      {
+       "type": "li",
+       "text": "25 mei - Tweede Pinksterdag"
+      },
+      {
+       "type": "li",
+       "text": "25 september - Midherfstfestival"
+      },
+      {
+       "type": "li",
+       "text": "1 en 2 oktober - Nationale Feestdagen"
+      },
+      {
+       "type": "li",
+       "text": "25 december - Kerstmis"
+      },
+      {
+       "type": "h",
+       "text": "2027"
+      },
+      {
+       "type": "li",
+       "text": "1 januari - Nieuwjaarsdag"
+      },
+      {
+       "type": "li",
+       "text": "5 - 10 februari - Chinees Nieuwjaar"
+      },
+      {
+       "type": "li",
+       "text": "29 maart - Tweede Paasdag"
+      },
+      {
+       "type": "li",
+       "text": "5 april - Qing Ming"
+      },
+      {
+       "type": "li",
+       "text": "5 mei - Bevrijdingsdag"
+      },
+      {
+       "type": "li",
+       "text": "6 mei - Hemelvaartsdag"
+      },
+      {
+       "type": "li",
+       "text": "7 mei - Consulaat-generaal gesloten"
+      },
+      {
+       "type": "li",
+       "text": "17 mei - Tweede Pinksterdag"
+      },
+      {
+       "type": "li",
+       "text": "9 juni - Drakenbootfestival"
+      },
+      {
+       "type": "li",
+       "text": "15 september - Midherfstfestival"
+      },
+      {
+       "type": "li",
+       "text": "1 oktober - Nationale feestdag van China"
+      }
+     ],
+     "serves": [
+      "china"
+     ],
+     "lat": 23.1353,
+     "lon": 113.31777,
+     "lastModified": "2026-12-07T09:48:40.705Z"
     }
    ],
-   "hash": "8914dc4f167eea26"
+   "hash": "29d40331d1b194f0"
   },
   {
    "country": "JP",
