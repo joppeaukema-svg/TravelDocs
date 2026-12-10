@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-09T17:59:16.397Z",
+ "fetchedAt": "2026-12-10T19:48:03.446Z",
  "countries": [
   {
    "country": "CN",
@@ -2998,7 +2998,7 @@
   {
    "country": "PH",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/filipijnen",
-   "lastModified": "2026-10-15T08:38:12.413Z",
+   "lastModified": "2026-12-10T14:16:57.507Z",
    "modification": "Reist u naar de Filipijnen? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "red",
@@ -3190,7 +3190,7 @@
          "text": "Tussen juni en november komen op de Filipijnen tropische stormen (cyclonen, tyfoons of orkanen) voor. Door zware regenval en stormvloeden kan hierdoor schade ontstaan. Vooral in de kustgebieden. Lees informatie over de weersomstandigheden op de Filipijnen op de website van de Philippine Atmospheric, Geophysical and Astronomical Services Administration (informatie in het Engels)."
         },
         {
-         "type": "p",
+         "type": "h",
          "text": "Aardbevingen en tsunami’s"
         },
         {
@@ -3746,7 +3746,7 @@
      "lastModified": "2026-10-26T12:47:08.334Z"
     }
    ],
-   "hash": "2be336a845de24b8"
+   "hash": "a88385bd9b6931b9"
   },
   {
    "country": "TH",
