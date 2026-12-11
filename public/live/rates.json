@@ -1,17 +1,17 @@
 {
- "fetchedAt": "2026-12-10T19:48:03.446Z",
+ "fetchedAt": "2026-12-11T20:59:22.860Z",
  "base": "EUR",
  "rates": {
   "EUR": 1,
-  "USD": 1.088298,
-  "CNY": 7.268536,
-  "JPY": 175.347128,
-  "LAK": 24340.421017,
-  "PHP": 69.762283,
-  "THB": 36.850526,
-  "VND": 28242.842228
+  "USD": 1.080658,
+  "CNY": 7.22522,
+  "JPY": 174.433735,
+  "LAK": 24391.752319,
+  "PHP": 69.476448,
+  "THB": 36.737631,
+  "VND": 28071.376842
  },
- "providerUpdated": "2026-12-10T00:02:32.000Z",
+ "providerUpdated": "2026-12-11T00:02:31.000Z",
  "source": {
   "title": "ExchangeRate-API (open access)",
   "url": "https://www.exchangerate-api.com/docs/free"
