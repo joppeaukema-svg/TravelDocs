@@ -11,6 +11,7 @@ import { LanguageScreen, PhrasesScreen } from '../features/phrases/PhrasesScreen
 import { SourcesScreen } from '../features/sources/SourcesScreen';
 import { PrintScreen } from '../features/print/PrintScreen';
 import { WeatherScreen } from '../features/weather/WeatherScreen';
+import { requestPersistentStorage } from '../lib/storage';
 import { useLiveRefresh } from '../live/useLive';
 import { useTrip } from '../trip/store';
 import { DemoBanner } from '../demo/DemoBanner';
@@ -96,6 +97,17 @@ function useAutoLock() {
   }, [state, settings.autoLockMinutes, settings.backgroundGraceSeconds]);
 }
 
+/**
+ * Asks the phone, each time the app starts, to keep its data: without that promise a phone low on
+ * space may delete it (the vault included). Browsers grant it by how the app is used, often only
+ * once it's on the home screen, so asking once isn't enough.
+ */
+function useKeepData() {
+  useEffect(() => {
+    void requestPersistentStorage();
+  }, []);
+}
+
 function useTheme() {
   const { theme } = useSettings();
   useEffect(() => {
@@ -112,6 +124,7 @@ export function App() {
   const path = usePath();
   const { route, params } = resolve(path);
   useAutoLock();
+  useKeepData();
   useTheme();
   useLiveData();
   useAutoUpdate();

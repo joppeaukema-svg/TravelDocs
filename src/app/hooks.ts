@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { db, META } from '../db/db';
+import { storageStatus } from '../lib/storage';
 import { vaultSession } from '../vault/session';
 
 // --- Hash router -------------------------------------------------------------
@@ -54,6 +55,33 @@ export function useVaultState(): VaultState {
 }
 
 // --- Environment -------------------------------------------------------------
+
+function subscribeDisplayMode(cb: () => void) {
+  const mq = window.matchMedia('(display-mode: standalone)');
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
+/** Whether the app runs from the home screen (not in a browser tab). */
+export function useInstalled(): boolean {
+  return useSyncExternalStore(
+    subscribeDisplayMode,
+    () =>
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true,
+  );
+}
+
+/**
+ * Whether the phone has promised to keep the app's data (`null`: the browser doesn't say;
+ * `undefined`: still checking), and a function to look again.
+ */
+export function useStoragePersisted(): [boolean | null | undefined, () => void] {
+  const [persisted, setPersisted] = useState<boolean | null | undefined>(undefined);
+  const refresh = () => void storageStatus().then((s) => setPersisted(s.persisted));
+  useEffect(refresh, []);
+  return [persisted, refresh];
+}
 
 function subscribeOnline(cb: () => void) {
   window.addEventListener('online', cb);

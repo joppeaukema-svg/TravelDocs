@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { WrongPassphraseError } from '../../crypto/keys';
-import { useVaultState } from '../../app/hooks';
+import { useInstalled, useVaultState } from '../../app/hooks';
 import { requestPersistentStorage } from '../../lib/storage';
 import { LockIcon, ShieldIcon } from '../../ui/icons';
 import { Button, Card, ErrorText, inputClass, Notice } from '../../ui/kit';
@@ -84,6 +84,7 @@ export function UnlockVault({ what }: { what: string }) {
 
 export function SetUpVault({ what }: { what: string }) {
   const [passphrase, setPassphrase] = useState('');
+  const installed = useInstalled();
   const [confirm, setConfirm] = useState('');
   const [understood, setUnderstood] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -122,6 +123,13 @@ export function SetUpVault({ what }: { what: string }) {
           Passport scans, visas, insurance papers and personal details are encrypted on this phone with a key made from
           your passphrase. Nothing leaves the phone.
         </p>
+        <div className="mb-4">
+          <Notice title="Had a vault on this phone before?">
+            {!installed && 'Open the app from your home screen: on an iPhone, Safari keeps its own data, apart from the app. '}
+            If the phone cleared the app's data, the vault went with it, and only a backup file brings it back:{' '}
+            <a href="#/backup">restore from a backup</a>. Making a new vault here starts an empty one.
+          </Notice>
+        </div>
         <UsernameHint />
         <label htmlFor="new-pass" className="mb-1 block font-bold">
           Passphrase

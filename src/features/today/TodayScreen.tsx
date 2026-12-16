@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Temporal } from 'temporal-polyfill';
-import { useNow, useVaultState } from '../../app/hooks';
+import { useInstalled, useNow, useStoragePersisted, useVaultState } from '../../app/hooks';
 import { backupIsDue } from '../../backup/backup';
 import { allCountries, getCountry } from '../../content';
 import { db, getMeta, META } from '../../db/db';
@@ -11,7 +11,8 @@ import { clock, daysBetween, formatDate, formatDateTime, plural, todayIn } from 
 import { readCoverageSummary } from '../../profile/insurance';
 import { updateSettings, useSettings } from '../../settings/settings';
 import { CheckIcon } from '../../ui/icons';
-import { Card, cx, LinkButton, Notice, PageTitle, SectionTitle } from '../../ui/kit';
+import { requestPersistentStorage } from '../../lib/storage';
+import { Button, Card, cx, LinkButton, Notice, PageTitle, SectionTitle } from '../../ui/kit';
 import { addDays } from '../../rules/itinerary';
 import { itemStatus } from '../../rules/status';
 import { rulesContent } from '../../rules/content';
@@ -29,21 +30,6 @@ import { AdviceChanges } from './AdviceChanges';
 import { DemoCard } from '../../demo/DemoBanner';
 
 const HOME_TZ = 'Europe/Amsterdam';
-
-function subscribeDisplayMode(cb: () => void) {
-  const mq = window.matchMedia('(display-mode: standalone)');
-  mq.addEventListener('change', cb);
-  return () => mq.removeEventListener('change', cb);
-}
-
-function useInstalled(): boolean {
-  return useSyncExternalStore(
-    subscribeDisplayMode,
-    () =>
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true,
-  );
-}
 
 function CountryPicker({ onPicked }: { onPicked?: () => void }) {
   const { countryOverride } = useSettings();
@@ -259,6 +245,50 @@ function TripToday() {
   );
 }
 
+/**
+ * When the phone hasn't promised to keep the app's data, it can delete it when space runs low: the
+ * trip link and the whole vault with it. Says so, and how to stop it.
+ */
+function StorageWarning() {
+  const vault = useVaultState();
+  const trip = useTrip();
+  const installed = useInstalled();
+  const [persisted, refresh] = useStoragePersisted();
+  const [asked, setAsked] = useState(false);
+  if (persisted !== false || (vault !== 'locked' && vault !== 'unlocked' && !trip)) return null;
+  if (!installed) {
+    return (
+      <Notice tone="warn" title="Open the app from your home screen">
+        This is a browser tab. A browser can clear the app's data, the vault included, and on an iPhone Safari keeps its
+        own data, apart from the app on the home screen. Use the Travel Companion icon on your home screen; to add it,
+        tap Share, then Add to Home Screen.
+      </Notice>
+    );
+  }
+  return (
+    <Notice
+      tone="warn"
+      title="This phone may clear the app's data"
+      action={
+        <Button
+          onClick={() =>
+            void requestPersistentStorage().then(() => {
+              setAsked(true);
+              refresh();
+            })
+          }
+        >
+          Keep the app's data
+        </Button>
+      }
+    >
+      {asked
+        ? 'The phone said not yet: it decides by how much the app is used, and will be asked again each time it opens. Until then, a recent backup keeps the vault safe.'
+        : "When space runs low the phone can delete it, and with it the link to your travel companion and the whole vault. A backup is the only way to get the vault back."}
+    </Notice>
+  );
+}
+
 function Warnings() {
   const vault = useVaultState();
   const last = useLiveQuery(() => db.meta.get(META.lastBackupAt), [])?.value as string | undefined;
@@ -374,6 +404,7 @@ export function TodayScreen() {
       <CountryClock />
       <AdviceChanges />
       <TripToday />
+      <StorageWarning />
       <Warnings />
       <SetupSteps />
     </>
