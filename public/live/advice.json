@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-14T21:00:49.115Z",
+ "fetchedAt": "2026-12-16T00:28:03.538Z",
  "countries": [
   {
    "country": "CN",
@@ -3724,7 +3724,7 @@
       },
       {
        "type": "li",
-       "text": "28 en 29 december - Ambassade gesloten"
+       "text": "26 t/m 29 december - Ambassade gesloten"
       },
       {
        "type": "li",
@@ -3787,7 +3787,7 @@
      ],
      "lat": 14.557964,
      "lon": 121.023759,
-     "lastModified": "2026-12-14T09:13:31.728Z"
+     "lastModified": "2026-12-15T14:57:07.191Z"
     }
    ],
    "hash": "a88385bd9b6931b9"
