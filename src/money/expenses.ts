@@ -72,6 +72,21 @@ export async function setBudget(country: string, eurPerDay: number | null): Prom
   await markUnsent();
 }
 
+// --- Food & drink budget a day, per country (shared with the trip) --------------------
+
+const FOOD_BUDGETS = 'foodBudgets';
+
+export function useFoodBudgets(): Budgets {
+  return useLiveQuery(async () => ((await getMeta(FOOD_BUDGETS)) as Budgets | undefined) ?? {}, []) ?? {};
+}
+
+export async function setFoodBudget(country: string, eurPerDay: number | null): Promise<void> {
+  const next = { ...(((await getMeta(FOOD_BUDGETS)) as Budgets | undefined) ?? {}) };
+  if (eurPerDay === null) delete next[country];
+  else next[country] = eurPerDay;
+  await setSharedMeta(FOOD_BUDGETS, next);
+}
+
 // --- Totals ---------------------------------------------------------------------
 
 /** The EUR value: fixed at entry, or with today's rate for older entries saved without one. */

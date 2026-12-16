@@ -112,6 +112,36 @@ test('food and drink per day in each country, with that day\'s costs when unfold
   await expect(average).toHaveText(/^Average EUR\s11\.00 a day over 2 days$/);
 });
 
+test('a food & drink budget a day per country; Today shows how much of it is used', async ({ page }) => {
+  // The demo trip, in Laos.
+  await page.clock.setFixedTime(new Date('2028-04-27T10:00:00'));
+  await page.goto('/#/trip');
+  await page.getByRole('button', { name: 'Try the demo trip' }).click();
+  await expect(page.getByText('Imported 7 stays')).toBeVisible();
+  await page.goto('/#/money/add');
+  await page.getByLabel('Amount').fill('9');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Money' })).toBeVisible();
+
+  const laos = page.getByRole('list', { name: 'Laos per category' }).locator('..');
+  await laos.getByRole('button', { name: 'Set food budget' }).click();
+  await page.getByLabel('Food & drink budget for Laos in EUR a day').fill('36');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(laos).toContainText('Budget EUR\u00a036.00 a day');
+
+  const food = page.getByRole('group', { name: 'Food & drink budget today' });
+  await expect(food).toContainText('25%');
+  await expect(food).toContainText(/EUR\s9\.00 of EUR\s36\.00 · EUR\s27\.00 left/);
+  await expect(food.getByRole('meter', { name: 'Food & drink budget used' })).toHaveAttribute('aria-valuenow', '9');
+
+  // A country still to come, with no costs yet, gets one too.
+  const philippines = page.getByRole('listitem').filter({ hasText: /^Philippines/ });
+  await philippines.getByRole('button', { name: 'Set food budget' }).click();
+  await page.getByLabel('Food & drink budget for Philippines in EUR a day').fill('50');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(philippines).toContainText(/food budget EUR\s50\.00 a day/);
+});
+
 test('Latest added shows the three expenses entered last, whatever date they are for', async ({ page }) => {
   // The last one is for a day long ago: it was still added last.
   for (const [amount, note, date] of [['1', 'First', ''], ['2', 'Second', ''], ['3', 'Third', ''], ['4', 'Fourth', '2026-01-05']]) {

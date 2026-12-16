@@ -17,6 +17,7 @@ import {
   saveExpense,
   setAverageSkip,
   setBudget,
+  setFoodBudget,
   setTravellers,
   skippedIn,
   spentByCategoryOn,
@@ -26,6 +27,7 @@ import {
   useAverageSkips,
   useBudgets,
   useExpenses,
+  useFoodBudgets,
   useTravellers,
   whoLabel,
   type CountrySummary,
@@ -56,10 +58,10 @@ export function daysInCountry(trip: TripData | null | undefined, country: string
   return sofar || planned || 1;
 }
 
-function BudgetBar({ spent, budget }: { spent: number; budget: number }) {
+function BudgetBar({ spent, budget, label = 'Budget used' }: { spent: number; budget: number; label?: string }) {
   const ratio = spent / budget;
   return (
-    <div className="mt-2 h-3 overflow-hidden rounded-full bg-sunk" role="meter" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={Math.round(spent)} aria-label="Budget used">
+    <div className="mt-2 h-3 overflow-hidden rounded-full bg-sunk" role="meter" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={Math.round(spent)} aria-label={label}>
       <div
         className={cx('h-full rounded-full', ratio > 1 ? 'bg-crit' : ratio > 0.85 ? 'bg-warn' : 'bg-ok')}
         style={{ width: `${Math.min(100, ratio * 100)}%` }}
@@ -68,9 +70,11 @@ function BudgetBar({ spent, budget }: { spent: number; budget: number }) {
   );
 }
 
-function BudgetEditor({ country, budget }: { country: string; budget?: number | undefined }) {
+/** The daily budget for a country, or (`food`) its daily food & drink budget. */
+function BudgetEditor({ country, budget, kind = 'day' }: { country: string; budget?: number | undefined; kind?: 'day' | 'food' }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const name = getCountry(country)?.name ?? country;
   if (!editing) {
     return (
       <Button
@@ -81,21 +85,22 @@ function BudgetEditor({ country, budget }: { country: string; budget?: number | 
           setEditing(true);
         }}
       >
-        {budget ? 'Change budget' : 'Set daily budget'}
+        {kind === 'food' ? (budget ? 'Change food budget' : 'Set food budget') : budget ? 'Change budget' : 'Set daily budget'}
       </Button>
     );
   }
   return (
     <form
-      className="mt-2 flex gap-2"
+      className="mt-2 flex w-full gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         const v = parseAmount(draft);
-        void setBudget(country, draft.trim() && v > 0 ? v : null).then(() => setEditing(false));
+        const save = kind === 'food' ? setFoodBudget : setBudget;
+        void save(country, draft.trim() && v > 0 ? v : null).then(() => setEditing(false));
       }}
     >
       <input
-        aria-label={`Daily budget for ${getCountry(country)?.name ?? country} in EUR`}
+        aria-label={kind === 'food' ? `Food & drink budget for ${name} in EUR a day` : `Daily budget for ${name} in EUR`}
         inputMode="decimal"
         className={inputClass}
         value={draft}
@@ -159,6 +164,7 @@ function CountryCard({
 }) {
   const [open, setOpen] = useState(false);
   const leaveOut = skippedIn(useAverageSkips(), s.country);
+  const foodBudget = useFoodBudgets()[s.country];
   const name = s.country === 'NL' ? 'Netherlands (before you leave)' : (getCountry(s.country)?.name ?? s.country);
   const mine = expenses.filter((e) => e.country === s.country);
   const cats = ExpenseCategory.options
@@ -205,6 +211,7 @@ function CountryCard({
                     {perDay.some(([date]) => date === today) && ', today not counted'}
                   </p>
                 )}
+                {c === 'food' && foodBudget !== undefined && <p className="text-sm text-muted">Budget {eur(foodBudget)} a day</p>}
                 {c === 'food' ? (
                   // Food per day, always: what you spent on eating each day. Unfolded, each day's costs.
                   <ul className="mb-1 mt-0.5 border-l-2 border-line pl-3" aria-label={`${CATEGORY_LABELS.food} per day in ${name}`}>
@@ -258,7 +265,12 @@ function CountryCard({
         </Button>
       )}
       {s.unknown > 0 && <p className="mt-1 text-sm text-warn">{s.unknown} without a rate — not counted.</p>}
-      {s.country !== 'NL' && <BudgetEditor country={s.country} budget={s.budget} />}
+      {s.country !== 'NL' && (
+        <div className="flex flex-wrap gap-x-2">
+          <BudgetEditor country={s.country} budget={s.budget} />
+          <BudgetEditor country={s.country} budget={foodBudget} kind="food" />
+        </div>
+      )}
     </Card>
   );
 }
@@ -331,6 +343,7 @@ function PerPerson({ byWho, travellers }: { byWho: Record<ForWhom, number>; trav
 export function MoneyScreen() {
   const expenses = useExpenses();
   const budgets = useBudgets();
+  const foodBudgets = useFoodBudgets();
   const travellers = useTravellers();
   const trip = useTrip();
   const today = useToday();
@@ -343,6 +356,8 @@ export function MoneyScreen() {
   const todaySpent = spentOn(expenses, today, rate);
   const todayBudget = here ? budgets[here] : undefined;
   const todayByCategory = spentByCategoryOn(expenses, today, rate);
+  const foodBudget = here ? foodBudgets[here] : undefined;
+  const foodToday = todayByCategory.find(([c]) => c === 'food')?.[1] ?? 0;
   // The three added last (on either phone), whatever date they're for.
   const latest = [...expenses].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
   // Where you are first, then what's to come; the countries you've left fold away. Spending before
@@ -366,6 +381,19 @@ export function MoneyScreen() {
               {todaySpent <= todayBudget ? `${eur(todayBudget - todaySpent)} left of ${eur(todayBudget)}` : `${eur(todaySpent - todayBudget)} over the ${eur(todayBudget)} budget`}
             </p>
           </>
+        )}
+        {foodBudget !== undefined && (
+          <div className="mt-3" role="group" aria-label="Food & drink budget today">
+            <p className="flex justify-between gap-2 text-sm font-bold">
+              <span>{CATEGORY_LABELS.food} budget</span>
+              <span className="tabular">{Math.round((foodToday / foodBudget) * 100)}%</span>
+            </p>
+            <BudgetBar spent={foodToday} budget={foodBudget} label="Food & drink budget used" />
+            <p className="mt-1 text-sm text-muted">
+              {eur(foodToday)} of {eur(foodBudget)} ·{' '}
+              {foodToday <= foodBudget ? `${eur(foodBudget - foodToday)} left` : `${eur(foodToday - foodBudget)} over`}
+            </p>
+          </div>
         )}
         {todayByCategory.length > 0 && (
           <ul className="mt-2" aria-label="Today per category">
@@ -406,9 +434,15 @@ export function MoneyScreen() {
           <Card className="py-1">
             <ul>
               {routeWithoutSpend.map((c) => (
-                <li key={c} className="flex items-center justify-between gap-2 border-b border-line py-1.5 last:border-b-0">
-                  <span>{getCountry(c)?.name ?? c}</span>
-                  <BudgetEditor country={c} />
+                <li key={c} className="border-b border-line py-1.5 last:border-b-0">
+                  <p className="pt-1">
+                    {getCountry(c)?.name ?? c}
+                    {foodBudgets[c] !== undefined && <span className="text-sm text-muted"> · food budget {eur(foodBudgets[c])} a day</span>}
+                  </p>
+                  <div className="flex flex-wrap gap-x-2">
+                    <BudgetEditor country={c} />
+                    <BudgetEditor country={c} budget={foodBudgets[c]} kind="food" />
+                  </div>
                 </li>
               ))}
             </ul>
