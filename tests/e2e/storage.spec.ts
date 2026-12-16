@@ -6,7 +6,6 @@ function phoneStorage({ installed }: { installed: boolean }) {
   let kept = false;
   w.asks = 0;
   w.grant = () => (kept = true);
-  if (installed) Object.defineProperty(navigator, 'standalone', { value: true });
   Object.assign(navigator.storage, {
     persisted: async () => kept,
     persist: async () => {
@@ -14,6 +13,23 @@ function phoneStorage({ installed }: { installed: boolean }) {
       return kept;
     },
   });
+  // Opened from the home screen. (WebKit's navigator.standalone can't be changed, so through the display mode.)
+  if (installed) {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query: string) =>
+      query.includes('display-mode: standalone')
+        ? ({
+            matches: true,
+            media: query,
+            onchange: null,
+            addEventListener() {},
+            removeEventListener() {},
+            addListener() {},
+            removeListener() {},
+            dispatchEvent: () => false,
+          } as MediaQueryList)
+        : real(query);
+  }
 }
 
 test('the app asks to keep its data each time it opens; Today says what to do until the phone agrees', async ({ page }) => {
