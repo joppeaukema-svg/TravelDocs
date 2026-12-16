@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T00:28:03.538Z",
+ "fetchedAt": "2026-12-16T15:27:53.944Z",
  "countries": [
   {
    "country": "CN",
@@ -2232,7 +2232,7 @@
   {
    "country": "LA",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/laos",
-   "lastModified": "2026-09-09T11:25:56.643Z",
+   "lastModified": "2026-12-16T11:32:35.437Z",
    "modification": "Reist u naar Laos? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "orange",
@@ -2273,7 +2273,7 @@
         },
         {
          "type": "li",
-         "text": "het grensgebied tussen Laos en Myanmar (Bokeo Province)"
+         "text": "het grensgebied tussen Laos en Myanmar (in de provincie Bokeo)"
         },
         {
          "type": "p",
@@ -2281,7 +2281,7 @@
         },
         {
          "type": "p",
-         "text": "De grens van Laos met Myanmar wordt gebruikt door drugssmokkelaars en mensenhandelaars. Wees op uw hoede in Bokeo Province, vooral in de grensgebieden met Myanmar en Thailand, en rondom de Golden Triangle Special Economic Zone. Hier zijn gewapende bendes actief."
+         "text": "De grens van Laos met Myanmar wordt gebruikt door drugssmokkelaars en mensenhandelaars. Wees op uw hoede in de provincie Bokeo. Vooral in de grensgebieden met Myanmar en Thailand. En rondom de Golden Triangle Special Economic Zone. Hier zijn gewapende bendes actief."
         },
         {
          "type": "h",
@@ -2355,7 +2355,7 @@
         },
         {
          "type": "p",
-         "text": "U mag in Laos geen drugs gebruiken, bezitten of verkopen. Dit geldt ook voor softdrugs. U kunt een hoge geldboete krijgen, een levenslange gevangenisstraf of zelfs de doodstraf. Voor het meenemen van 1 xtc-pil voor eigen gebruik krijgt u al een levenslange gevangenisstraf."
+         "text": "U mag in Laos geen drugs gebruiken, bezitten of verkopen. Dit geldt ook voor softdrugs. In Laos zijn straffen zwaarder dan in Nederland. U kunt een hoge geldboete krijgen, een levenslange gevangenisstraf of zelfs de doodstraf. Voor het meenemen van 1 xtc-pil voor eigen gebruik krijgt u al een levenslange gevangenisstraf."
         },
         {
          "type": "h",
@@ -2447,12 +2447,20 @@
          "text": "Mekong River Commission"
         },
         {
+         "type": "p",
+         "text": "Lees wat u verder kunt doen bij een overstroming in het buitenland"
+        },
+        {
          "type": "h",
          "text": "Aardbevingen"
         },
         {
          "type": "p",
          "text": "Laos ligt in een aardbevingsgevoelig gebied. Er is kans op aardbevingen en aardverschuivingen. Volg de berichten in de lokale media en informeer vooraf naar de situatie in het gebied waar u naartoe wilt reizen. Volg altijd de adviezen van de lokale autoriteiten. Lees informatie over aardbevingen op de website van het USGS Earthquake Hazards Program (informatie in het Engels)."
+        },
+        {
+         "type": "p",
+         "text": "Lees wat u verder kunt doen bij een aardbeving in het buitenland"
         }
        ]
       },
@@ -2469,7 +2477,7 @@
         },
         {
          "type": "li",
-         "text": "Xekong"
+         "text": "het zuidelijke gedeelte van de provincie Khammouan"
         },
         {
          "type": "li",
@@ -2481,7 +2489,7 @@
         },
         {
          "type": "li",
-         "text": "het zuidelijke gedeelte van de provincie Khammouan"
+         "text": "Xekong"
         },
         {
          "type": "p",
@@ -2642,6 +2650,18 @@
         },
         {
          "type": "h",
+         "text": "Overstay"
+        },
+        {
+         "type": "p",
+         "text": "Bent u in Laos en is uw visum (bijna) verlopen? U kunt een boete of gevangenisstraf krijgen als u geen geldig visum heeft (overstay). Een visum verlengen kan alleen als u een geldig visum heeft."
+        },
+        {
+         "type": "p",
+         "text": "Neem contact op met de Immigratiedienst in Laos (informatie in het Engels)"
+        },
+        {
+         "type": "h",
          "text": "Laos Digital Immigration Form"
         },
         {
@@ -2717,7 +2737,7 @@
         },
         {
          "type": "p",
-         "text": "Check wat de regels zijn bij de lokale autoriteiten. Bijvoorbeeld de douane van Laos."
+         "text": "Check wat u mag meenemen naar Laos op de website van IATA (informatie in het Engels)."
         },
         {
          "type": "h",
@@ -2993,7 +3013,7 @@
      "lastModified": "2026-11-24T08:32:38.461Z"
     }
    ],
-   "hash": "2494144fa28eb195"
+   "hash": "5fa9e337d763117a"
   },
   {
    "country": "PH",
@@ -3720,19 +3740,7 @@
       },
       {
        "type": "li",
-       "text": "24 en 25 december - Kerstmis"
-      },
-      {
-       "type": "li",
-       "text": "26 t/m 29 december - Ambassade gesloten"
-      },
-      {
-       "type": "li",
-       "text": "30 december - Rizaldag"
-      },
-      {
-       "type": "li",
-       "text": "31 december - Oudjaarsdag"
+       "text": "24 - 31 december - Ambassade gesloten"
       },
       {
        "type": "h",
@@ -3787,7 +3795,7 @@
      ],
      "lat": 14.557964,
      "lon": 121.023759,
-     "lastModified": "2026-12-15T14:57:07.191Z"
+     "lastModified": "2026-12-16T15:05:28.646Z"
     }
    ],
    "hash": "a88385bd9b6931b9"
