@@ -6,7 +6,8 @@ function phoneStorage({ installed }: { installed: boolean }) {
   let kept = false;
   w.asks = 0;
   w.grant = () => (kept = true);
-  Object.assign(navigator.storage, {
+  // On the prototype: WebKit may hand out a new navigator.storage object each time.
+  Object.assign(StorageManager.prototype, {
     persisted: async () => kept,
     persist: async () => {
       w.asks++;
