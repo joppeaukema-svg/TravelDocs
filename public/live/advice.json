@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-22T11:43:24.824Z",
+ "fetchedAt": "2026-12-23T11:34:44.046Z",
  "countries": [
   {
    "country": "CN",
@@ -1400,7 +1400,7 @@
   {
    "country": "JP",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/japan",
-   "lastModified": "2026-11-16T13:45:03.099Z",
+   "lastModified": "2026-12-22T16:03:16.034Z",
    "modification": "Reist u naar Japan? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "red",
@@ -1475,7 +1475,7 @@
         },
         {
          "type": "p",
-         "text": "U mag in Japan geen drugs gebruiken, bezitten of verkopen. Dit geldt ook voor sofdrugs. U kunt een hoge boete en lange gevangenisstraf krijgen."
+         "text": "U mag in Japan geen drugs gebruiken, bezitten of verkopen. Dit geldt ook voor softdrugs. U kunt een hoge boete en lange gevangenisstraf krijgen."
         },
         {
          "type": "h",
@@ -1492,6 +1492,14 @@
         {
          "type": "p",
          "text": "Tatoeages worden in Japan geassocieerd met criminele bendes. Heeft u tatoeages? Houd er rekening mee dat u niet naar binnen mag bij sommige zwembaden, warmwaterbronnen, spa’s of sportscholen. Kies voor een alternatief waar tatoeages wel zijn toegestaan."
+        },
+        {
+         "type": "h",
+         "text": "Bergbeklimmen Fuji strafbaar"
+        },
+        {
+         "type": "p",
+         "text": "In de maanden juli tot september is het verboden de berg Fuji te beklimmen. Doet u dit toch? U kunt een boete of gevangenisstraf krijgen. Lees meer informatie over Fuji ."
         }
        ]
       },
@@ -1565,6 +1573,18 @@
         {
          "type": "li",
          "text": "Facebookpagina van de Nederlandse ambassade in Tokio"
+        },
+        {
+         "type": "h",
+         "text": "El Niño"
+        },
+        {
+         "type": "p",
+         "text": "Door het klimaatverschijnsel El Niño valt er in Japan meer regen dan normaal. Er is een groter risico op overstromingen en aardverschuivingen. Houd de weerberichten in de gaten en volg de aanwijzingen van de lokale autoriteiten."
+        },
+        {
+         "type": "p",
+         "text": "Lees wat u verder kunt doen bij een overstroming in het buitenland"
         }
        ]
       }
@@ -2275,7 +2295,7 @@
      "lastModified": "2026-12-02T10:19:03.263Z"
     }
    ],
-   "hash": "f3057f80f0c8cd32"
+   "hash": "fbf7177f53630f3f"
   },
   {
    "country": "LA",
@@ -4856,7 +4876,7 @@
   {
    "country": "VN",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/vietnam",
-   "lastModified": "2026-09-09T10:44:11.096Z",
+   "lastModified": "2026-12-23T07:56:11.522Z",
    "modification": "Reist u naar Vietnam? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "yellow"
@@ -5202,7 +5222,7 @@
         },
         {
          "type": "p",
-         "text": "Voor aankomst het formulier digitaal invullen verkort mogelijk de wachttijd bij aankomst. Vul het digitale aankomstformulier in op de website van de Vietnamese overheid (informatie in het Engels). Vul de digitale aankomstkaart in op de website van de Vietnamese overheid ."
+         "text": "Voor aankomst het formulier digitaal invullen verkort mogelijk de wachttijd bij aankomst. Vul het digitale aankomstformulier in op de website van de Vietnamese overheid (informatie in het Engels)."
         },
         {
          "type": "h",
@@ -5760,7 +5780,7 @@
      "lastModified": "2026-10-27T11:40:57.184Z"
     }
    ],
-   "hash": "da85ed09117344b0"
+   "hash": "5e887241e7b25ede"
   }
  ]
 }
