@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-23T11:34:44.046Z",
+ "fetchedAt": "2026-12-24T11:37:47.694Z",
  "countries": [
   {
    "country": "CN",
@@ -1400,7 +1400,7 @@
   {
    "country": "JP",
    "url": "https://www.nederlandwereldwijd.nl/reisadvies/japan",
-   "lastModified": "2026-12-22T16:03:16.034Z",
+   "lastModified": "2026-12-23T13:19:09.438Z",
    "modification": "Reist u naar Japan? Lees welke veiligheidsrisico’s er zijn, wat u kunt doen in geval van nood, en hoe u zich voorbereidt op uw reis.",
    "colours": [
     "red",
@@ -1573,18 +1573,6 @@
         {
          "type": "li",
          "text": "Facebookpagina van de Nederlandse ambassade in Tokio"
-        },
-        {
-         "type": "h",
-         "text": "El Niño"
-        },
-        {
-         "type": "p",
-         "text": "Door het klimaatverschijnsel El Niño valt er in Japan meer regen dan normaal. Er is een groter risico op overstromingen en aardverschuivingen. Houd de weerberichten in de gaten en volg de aanwijzingen van de lokale autoriteiten."
-        },
-        {
-         "type": "p",
-         "text": "Lees wat u verder kunt doen bij een overstroming in het buitenland"
         }
        ]
       }
@@ -2295,7 +2283,7 @@
      "lastModified": "2026-12-02T10:19:03.263Z"
     }
    ],
-   "hash": "fbf7177f53630f3f"
+   "hash": "eceabd152fa112b2"
   },
   {
    "country": "LA",
