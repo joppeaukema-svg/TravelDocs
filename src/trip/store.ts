@@ -112,21 +112,26 @@ export async function replaceTrip(data: TripData): Promise<void> {
 
 /**
  * Applies an update file's changes (see planTripUpdate). Only the changed
- * items are written; they count as edits, so the next share carries them to a
- * travel companion.
+ * items are written or removed; they count as edits, so the next share carries
+ * them to a travel companion (removals as tombstones, so they go there too).
  */
 export async function applyTripUpdate(plan: UpdatePlan): Promise<number> {
   const at = now();
   const { stays, bookings, days } = plan.write;
-  const count = stays.length + bookings.length + days.length;
+  const { remove } = plan;
+  const count = stays.length + bookings.length + days.length + remove.stays.length + remove.bookings.length + remove.days.length;
   if (!count) return 0;
   await db.transaction('rw', db.stays, db.bookings, db.days, db.meta, async () => {
     await db.stays.bulkPut(stays.map((s) => ({ ...s, updatedAt: at })));
     await db.bookings.bulkPut(bookings.map((b) => ({ ...b, updatedAt: at })));
     await db.days.bulkPut(days.map((d) => ({ ...d, updatedAt: at })));
+    await db.stays.bulkDelete(remove.stays);
+    await db.bookings.bulkDelete(remove.bookings);
+    await db.days.bulkDelete(remove.days);
     // Something deleted earlier and now back in the update is no longer deleted.
     const t = await getTombstones();
     for (const k of [...stays.map((s) => `stay:${s.id}`), ...bookings.map((b) => `booking:${b.id}`), ...days.map((d) => `day:${d.date}`)]) delete t[k];
+    for (const k of [...remove.stays.map((id) => `stay:${id}`), ...remove.bookings.map((id) => `booking:${id}`), ...remove.days.map((d) => `day:${d}`)]) t[k] = at;
     await db.meta.put({ key: META.tripDeleted, value: t });
   });
   await markUnsent(count);

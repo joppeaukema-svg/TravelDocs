@@ -9,12 +9,14 @@ import { Booking, bookingLabel, Day, Stay } from './schema';
  * Each item names an existing booking or stay by `id` (a day by `date`) and
  * lists only the fields that change; `null` clears a field. A booking that
  * doesn't exist yet is added, so it must be complete. A new day without a
- * `country` gets the country you stay in on that date.
+ * `country` gets the country you stay in on that date. `remove` lists items to
+ * delete (a cancelled flight, say), by id or date.
  *
  *   { "format": "travel-companion-update/1", "title": "Flights",
  *     "bookings": [{ "id": "flight-1", "status": "booked", "provider": "Some Air" }],
  *     "stays": [{ "id": "stay-2", "entry": { "point": "Some airport (XXX)", "mode": "air" } }],
- *     "days": [{ "date": "2030-01-01", "place": "A → B" }] }
+ *     "days": [{ "date": "2030-01-01", "place": "A → B" }],
+ *     "remove": { "bookings": ["flight-2"], "stays": ["stay-3"], "days": ["2030-01-02"] } }
  */
 export const TRIP_UPDATE_FORMAT = 'travel-companion-update/1';
 
@@ -26,6 +28,13 @@ const UpdateFile = z.object({
   bookings: z.array(Patch.and(z.object({ id: z.string().min(1) }))).default([]),
   stays: z.array(Patch.and(z.object({ id: z.string().min(1) }))).default([]),
   days: z.array(Patch.and(z.object({ date: z.string().min(1) }))).default([]),
+  remove: z
+    .object({
+      bookings: z.array(z.string().min(1)).default([]),
+      stays: z.array(z.string().min(1)).default([]),
+      days: z.array(z.string().min(1)).default([]),
+    })
+    .default({ bookings: [], stays: [], days: [] }),
 });
 export type TripUpdate = z.infer<typeof UpdateFile>;
 
@@ -43,7 +52,7 @@ export interface UpdateChange {
   kind: 'booking' | 'stay' | 'day';
   key: string;
   label: string;
-  action: 'add' | 'update';
+  action: 'add' | 'update' | 'remove';
   /** The fields that change. */
   fields: string[];
   /** For a day: the note already on the phone that this replaces. */
@@ -59,6 +68,8 @@ export interface UpdatePlan {
   unchanged: number;
   /** The records to write. */
   write: { stays: Stay[]; bookings: Booking[]; days: Day[] };
+  /** The ids (for days, dates) to delete. */
+  remove: { stays: string[]; bookings: string[]; days: string[] };
 }
 
 /** JSON with sorted keys, so field order doesn't make equal values look different. */
@@ -100,7 +111,14 @@ const issue = (e: z.ZodError) => e.issues.slice(0, 2).map((i) => (i.path.length 
 
 /** Works out what an update file would change in a trip. Pure: nothing is written. */
 export function planTripUpdate(trip: TripData, update: TripUpdate): UpdatePlan {
-  const plan: UpdatePlan = { title: update.title, changes: [], problems: [], unchanged: 0, write: { stays: [], bookings: [], days: [] } };
+  const plan: UpdatePlan = {
+    title: update.title,
+    changes: [],
+    problems: [],
+    unchanged: 0,
+    write: { stays: [], bookings: [], days: [] },
+    remove: { stays: [], bookings: [], days: [] },
+  };
 
   for (const p of update.bookings) {
     const existing = trip.bookings.find((b) => b.id === p.id);
@@ -159,6 +177,37 @@ export function planTripUpdate(trip: TripData, update: TripUpdate): UpdatePlan {
     });
     plan.write.days.push(parsed.data);
   }
+
+  // Removals go last, and win over a change to the same item.
+  for (const id of update.remove.bookings) {
+    const b = trip.bookings.find((x) => x.id === id);
+    if (!b) plan.problems.push({ where: `Booking ${id}`, reason: 'not in your trip, so nothing to remove' });
+    else {
+      plan.changes.push({ kind: 'booking', key: id, label: bookingLabel(b), action: 'remove', fields: [] });
+      plan.remove.bookings.push(id);
+    }
+  }
+  for (const id of update.remove.stays) {
+    const s = trip.stays.find((x) => x.id === id);
+    if (!s) plan.problems.push({ where: `Stay ${id}`, reason: 'not in your trip, so nothing to remove' });
+    else {
+      plan.changes.push({ kind: 'stay', key: id, label: s.places[0] ? `${s.country} · ${s.places[0]}` : s.country, action: 'remove', fields: [] });
+      plan.remove.stays.push(id);
+    }
+  }
+  for (const date of update.remove.days) {
+    const d = trip.days.find((x) => x.date === date);
+    if (!d) plan.problems.push({ where: `Day ${date}`, reason: 'not in your trip, so nothing to remove' });
+    else {
+      plan.changes.push({ kind: 'day', key: date, label: formatDayRange(date, date), action: 'remove', fields: [] });
+      plan.remove.days.push(date);
+    }
+  }
+  const removed = (kind: string, key: string) => plan.remove[kind === 'booking' ? 'bookings' : kind === 'stay' ? 'stays' : 'days'].includes(key);
+  plan.changes = plan.changes.filter((c) => c.action === 'remove' || !removed(c.kind, c.key));
+  plan.write.bookings = plan.write.bookings.filter((b) => !plan.remove.bookings.includes(b.id));
+  plan.write.stays = plan.write.stays.filter((s) => !plan.remove.stays.includes(s.id));
+  plan.write.days = plan.write.days.filter((d) => !plan.remove.days.includes(d.date));
   return plan;
 }
 
@@ -169,10 +218,15 @@ export function withUpdate(trip: TripData, plan: UpdatePlan): TripData {
     for (const t of next) m.set(key(t), t);
     return [...m.values()];
   };
+  const { remove } = plan;
   return {
     meta: trip.meta,
-    stays: replace(trip.stays, plan.write.stays, (s) => s.id).sort((a, b) => a.from.localeCompare(b.from)),
-    bookings: replace(trip.bookings, plan.write.bookings, (b) => b.id),
-    days: replace(trip.days, plan.write.days, (d) => d.date).sort((a, b) => a.date.localeCompare(b.date)),
+    stays: replace(trip.stays, plan.write.stays, (s) => s.id)
+      .filter((s) => !remove.stays.includes(s.id))
+      .sort((a, b) => a.from.localeCompare(b.from)),
+    bookings: replace(trip.bookings, plan.write.bookings, (b) => b.id).filter((b) => !remove.bookings.includes(b.id)),
+    days: replace(trip.days, plan.write.days, (d) => d.date)
+      .filter((d) => !remove.days.includes(d.date))
+      .sort((a, b) => a.date.localeCompare(b.date)),
   };
 }

@@ -93,6 +93,28 @@ describe('trip update files', () => {
     expect(plan.changes.slice(1).every((c) => c.replaces === undefined)).toBe(true);
   });
 
+  it('removes a cancelled flight and its stay; an id that is not there is reported, a removal wins over a change', () => {
+    const flight = trip.bookings.find((b) => b.type === 'flight')!;
+    const plan = planTripUpdate(
+      trip,
+      parseTripUpdate({
+        format: TRIP_UPDATE_FORMAT,
+        bookings: [{ id: flight.id, provider: 'Gone Air' }],
+        remove: { bookings: [flight.id, 'nope'], stays: [stay.id] },
+      }),
+    );
+    expect(plan.changes.map((c) => [c.kind, c.key, c.action])).toEqual([
+      ['booking', flight.id, 'remove'],
+      ['stay', stay.id, 'remove'],
+    ]);
+    expect(plan.write.bookings).toEqual([]);
+    expect(plan.problems.map((p) => p.where)).toEqual(['Booking nope']);
+    const after = withUpdate(trip, plan);
+    expect(after.bookings.some((b) => b.id === flight.id)).toBe(false);
+    expect(after.stays.some((s) => s.id === stay.id)).toBe(false);
+    expect(after.bookings).toHaveLength(trip.bookings.length - 1);
+  });
+
   it('refuses a stay change that would break the stay', () => {
     const plan = planTripUpdate(trip, parseTripUpdate({ format: TRIP_UPDATE_FORMAT, stays: [{ id: stay.id, from: '2099-01-01' }] }));
     expect(plan.changes).toEqual([]);
@@ -134,6 +156,21 @@ describe('applying an update', () => {
     expect(after!.bookings.find((b) => b.id === untouched.id)).toEqual(untouched);
     expect(after!.bookings.find((b) => b.id === 'came-back')).toBeDefined();
     expect(await getTombstones()).toEqual({});
+    expect((await getShareStatus()).unsent).toBe(unsentBefore + 2);
+  });
+
+  it('removes items and leaves tombstones, so the removal reaches the travel companion too', async () => {
+    await replaceTrip(demo());
+    const before = (await loadTrip())!;
+    const flight = before.bookings.find((b) => b.type === 'flight')!;
+    const stay = before.stays.at(-1)!;
+    const unsentBefore = (await getShareStatus()).unsent;
+    const plan = planTripUpdate(before, parseTripUpdate({ format: TRIP_UPDATE_FORMAT, remove: { bookings: [flight.id], stays: [stay.id] } }));
+    expect(await applyTripUpdate(plan)).toBe(2);
+    const after = (await loadTrip())!;
+    expect(after.bookings.some((b) => b.id === flight.id)).toBe(false);
+    expect(after.stays.some((s) => s.id === stay.id)).toBe(false);
+    expect(Object.keys(await getTombstones()).sort()).toEqual([`booking:${flight.id}`, `stay:${stay.id}`]);
     expect((await getShareStatus()).unsent).toBe(unsentBefore + 2);
   });
 });

@@ -112,7 +112,9 @@ function UpdatePreview({ plan, onApply, onCancel }: { plan: UpdatePlan; onApply:
       <ul className="space-y-1.5" aria-label="Changes">
         {plan.changes.map((c) => (
           <li key={`${c.kind}:${c.key}`} className="flex items-start gap-2">
-            <Pill tone={c.action === 'add' ? 'ok' : 'info'}>{c.action === 'add' ? 'New' : 'Changed'}</Pill>
+            <Pill tone={c.action === 'add' ? 'ok' : c.action === 'remove' ? 'warn' : 'info'}>
+              {c.action === 'add' ? 'New' : c.action === 'remove' ? 'Removed' : 'Changed'}
+            </Pill>
             <span className="min-w-0">
               <span className="block font-bold">{c.label}</span>
               <span className="block text-sm text-muted">

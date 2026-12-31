@@ -109,6 +109,22 @@ test('an update file changes only what it lists, after a preview', async ({ page
   await expect(page.getByLabel('From')).toHaveValue('Fukuoka (FUK)');
 });
 
+test('an update file can remove a cancelled flight, after a preview', async ({ page }) => {
+  await page.goto('/#/trip');
+  await page.getByRole('button', { name: 'Try the demo trip' }).click();
+  await expect(page.getByText('Day by day')).toBeVisible();
+  await page.goto('/#/together');
+  const update = { format: 'travel-companion-update/1', title: 'New flight home', remove: { bookings: ['f-xmn-ams', 'not-there'] } };
+  await page.getByTestId('trip-input').setInputFiles({ name: 'flight-update.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(update)) });
+  const changes = page.getByRole('list', { name: 'Changes' });
+  await expect(changes.getByRole('listitem').filter({ hasText: 'Xiamen (XMN) → Amsterdam (AMS)' })).toContainText('Removed');
+  await expect(page.getByText('not in your trip, so nothing to remove')).toBeVisible();
+  await page.getByRole('button', { name: 'Apply 1 change' }).click();
+  await expect(page.getByText('Trip updated: 1 change')).toBeVisible();
+  await page.goto('/#/trip/booking/f-xmn-ams');
+  await expect(page.getByLabel('From')).toHaveCount(0);
+});
+
 test('an update file can fill in day notes, and shows a note it would replace', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2028-03-20T10:00:00'));
   await page.goto('/#/trip');
